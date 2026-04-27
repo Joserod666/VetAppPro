@@ -1,0 +1,38 @@
+# Environment
+venv/
+env/
+.env
+
+# Database
+*.sqlite3
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Frontend
+node_modules/
+.env
+*.log
+npm-debug.log*
+.yarn-integrity
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Zip files
+*.zip
