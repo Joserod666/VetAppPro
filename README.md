@@ -25,7 +25,7 @@ pip install -r requirements.txt
 # Copiar archivo de configuración
 copy .env.example .env
 
-#生成 migraciones
+# Generar migraciones
 python manage.py makemigrations
 
 # Aplicar migraciones
@@ -81,6 +81,7 @@ Crear en el admin o via API:
 | PROPIETARIO | Dueño del canino |
 | VETERINARIO | Médico veterinario |
 | AUXILIAR | Asistente |
+| PELUQUERO | Estilista canino |
 | ADMIN | Administrador |
 
 ### Registro via API
@@ -127,16 +128,20 @@ Response:
 | GET/POST | /api/citas/ | Listar/Crear citas |
 | POST | /api/citas/{id}/confirmar/ | Confirmar cita |
 | POST | /api/citas/{id}/cancelar/ | Cancelar cita |
+| POST | /api/citas/{id}/completar/ | Completar cita (genera factura + historia clínica) |
 | GET/POST | /api/historias/ | Historias clínicas |
 | GET/POST | /api/servicios/ | Catálogo servicios |
 | GET/POST | /api/facturas/ | Facturas |
 | POST | /api/facturas/{id}/pagar/ | Pagar factura |
+| GET | /api/facturas/{id}/pdf/ | Descargar factura PDF |
+| GET | /api/recetas/{id}/pdf/ | Descargar receta PDF |
 
 ## Roles de Usuario
 
-- **PROPIETARIO**: Dueño del canino - agenda citas, consulta historia
-- **VETERINARIO**: Registra historias clínicas, diagnósticos
-- **AUXILIAR**: Gestiona citas, registra pagos
+- **PROPIETARIO**: Dueño del canino - agenda citas, compra servicios, consulta historia
+- **VETERINARIO**: Registra historias clínicas, diagnósticos, recetas
+- **AUXILIAR**: Gestiona citas, asiste en procedimientos
+- **PELUQUERO**: Realiza servicios de estética canina
 - **ADMIN**: Gestiona usuarios, catálogos, reportes
 
 ## Estructura del Proyecto
@@ -150,18 +155,27 @@ VetAppPro/
 │   │   └── wsgi.py
 │   ├── core/
 │   │   ├── models.py      # Modelos del MER
-│   │   ├── views.py      # Vistas API
+│   │   ├── views.py       # Vistas API
 │   │   ├── serializers.py
-│   │   ├── tests.py      # Tests unitarios
 │   │   └── admin.py
 │   ├── manage.py
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── api.ts       # Configuración API + JWT
+│   │   ├── api.ts         # Configuración API + JWT
 │   │   ├── components/
 │   │   ├── pages/
 │   │   └── App.tsx
 │   └── package.json
 └── README.md
 ```
+
+## Funcionalidades
+
+- Gestión de usuarios con roles (Propietario, Veterinario, Auxiliar, Peluquero, Admin)
+- Registro de caninos con foto
+- Agenda de citas por fecha y hora
+- Historias clínicas con observaciones y recomendaciones
+- Recetas médicas con generación de PDF
+- Facturación automática
+- Reportes en PDF (facturas y recetas)
